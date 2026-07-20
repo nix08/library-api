@@ -124,8 +124,8 @@ Line by line:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/library_db
-spring.datasource.username=${DB_USERNAME:postgres}
-spring.datasource.password=${DB_PASSWORD:Nishant@7292}
+spring.datasource.username=${DB_USERNAME:}
+spring.datasource.password=${DB_PASSWORD:}
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
@@ -140,7 +140,7 @@ Line by line:
 - `spring.jpa.show-sql=true` — print the SQL Hibernate generates to the console. Very useful for learning what is happening under the hood.
 - `spring.jpa.properties.hibernate.dialect=...PostgreSQLDialect` — tells Hibernate to speak PostgreSQL's specific SQL flavor.
 
-> ⚠️ **Security note:** the fallback password `Nishant@7292` is written directly in `application.properties`, and this file *is* committed to Git. Anyone who sees the repo sees that password. Best practice: make the fallback empty (`${DB_PASSWORD:}`) so the real value only ever lives in `.env` (which is gitignored). See the "Issues to fix" note at the end.
+> ⚠️ **Security note:**  Best practice: make the fallback empty (`${DB_PASSWORD:}`) so the real value only ever lives in `.env` (which is gitignored). See the "Issues to fix" note at the end.
 
 ### 4.3 `build.gradle` — the dependency list
 
@@ -152,7 +152,6 @@ The important block is `dependencies { ... }`. Each line adds a library:
 - `me.paulschwarz:spring-dotenv` — lets Spring read your `.env` file.
 - the `testImplementation` / `testRuntimeOnly` lines — libraries used only for automated tests.
 
-> ⚠️ Your `build.gradle` currently lists `runtimeOnly 'org.postgresql:postgresql'` **six times**. Extra copies do no harm but are messy — delete the duplicates so only one remains. See "Issues to fix."
 
 ### 4.4 `.gitignore` — what Git must ignore
 
@@ -465,7 +464,7 @@ You can also check the data directly in pgAdmin: expand `library_db → Schemas 
 
 ## 9. Git: the daily team playbook
 
-This is the heart of what you wanted to practice. Git tracks every change to your code and lets a team work on the same project without overwriting each other. GitHub is the shared home for the repository online (your remote is already set to `https://github.com/nix08/library-api`).
+This is the heart of what you wanted to practice. Git tracks every change to your code and lets a team work on the same project without overwriting each other. GitHub is the shared home for the repository online 
 
 ### 9.1 The five core concepts
 
